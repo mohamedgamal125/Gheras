@@ -1,10 +1,12 @@
 class AppConfig {
   AppConfig._();
 
-  static const String supabaseUrl =
-  String.fromEnvironment('SUPABASE_URL',defaultValue: 'https://xzssmfqtjsatuckwkniz.supabase.co');
+  static const String supabaseUrl = String.fromEnvironment('SUPABASE_URL');
   static const String supabaseAnonKey =
-  String.fromEnvironment('SUPABASE_ANON_KEY',defaultValue: 'sb_publishable_u2HaFXIL6s9kRTZHDFOptg_WtgURyPO',);
+  String.fromEnvironment('SUPABASE_ANON_KEY');
+
+  /// Must match STUDENT_EMAIL_DOMAIN in the create-student Edge Function.
+  static const String studentEmailDomain = 'students.rafiq.app';
 
   static void validate() {
     if (supabaseUrl.isEmpty || supabaseAnonKey.isEmpty) {
