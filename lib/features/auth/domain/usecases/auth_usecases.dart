@@ -54,4 +54,22 @@ class SendPasswordReset implements UseCase<Unit, String> {
   @override
   Future<Either<Failure, Unit>> call(String email) =>
       _repo.sendPasswordReset(email.trim().toLowerCase());
+
+
+
+}
+class UpdatePassword implements UseCase<Unit, String> {
+  final AuthRepository _repo;
+  const UpdatePassword(this._repo);
+
+  @override
+  Future<Either<Failure, Unit>> call(String newPassword) =>
+      _repo.updatePassword(newPassword);
+}
+
+class WatchPasswordRecovery {
+  final AuthRepository _repo;
+  const WatchPasswordRecovery(this._repo);
+
+  Stream<void> call() => _repo.passwordRecoveryEvents;
 }

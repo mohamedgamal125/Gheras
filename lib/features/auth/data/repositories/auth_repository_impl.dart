@@ -65,4 +65,14 @@ class AuthRepositoryImpl implements AuthRepository {
         await _ds.sendPasswordReset(email);
         return unit;
       });
+
+  @override
+  Stream<void> get passwordRecoveryEvents => _ds.passwordRecoveryEvents;
+
+  @override
+  Future<Either<Failure, Unit>> updatePassword(String newPassword) =>
+      guardCall(() async {
+        await _ds.updatePassword(newPassword);
+        return unit;
+      });
 }

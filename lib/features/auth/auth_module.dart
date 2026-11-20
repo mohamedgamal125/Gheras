@@ -17,10 +17,17 @@ void registerAuthModule(GetIt sl) {
   sl.registerLazySingleton(() => Logout(sl()));
   sl.registerLazySingleton(() => GetCurrentUser(sl()));
   sl.registerLazySingleton(() => SendPasswordReset(sl()));
+  sl.registerLazySingleton(() => UpdatePassword(sl()));
+  sl.registerLazySingleton(() => WatchPasswordRecovery(sl()));
 
-  // App-wide singleton: the router listens to it.
   sl.registerLazySingleton(
-        () => AuthCubit(login: sl(), logout: sl(), getCurrentUser: sl()),
+        () => AuthCubit(
+      login: sl(),
+      logout: sl(),
+      getCurrentUser: sl(),
+      updatePassword: sl(),
+      watchPasswordRecovery: sl(),
+    ),
   );
   sl.registerFactory(() => ForgotPasswordCubit(sl()));
 }

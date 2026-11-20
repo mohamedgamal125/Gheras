@@ -32,3 +32,7 @@ class Unauthenticated extends AuthState {
   @override
   List<Object?> get props => [error];
 }
+
+class PasswordRecovery extends AuthState {
+  const PasswordRecovery();
+}

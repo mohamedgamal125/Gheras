@@ -1,5 +1,6 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../../core/config/app_config.dart';
 import '../models/app_user_model.dart';
 
 abstract class AuthRemoteDataSource {
@@ -8,6 +9,8 @@ abstract class AuthRemoteDataSource {
   Future<void> signOut();
   Future<AppUserModel> fetchProfile(String userId);
   Future<void> sendPasswordReset(String email);
+  Stream<void> get passwordRecoveryEvents;
+  Future<void> updatePassword(String newPassword);
 }
 
 class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
@@ -42,6 +45,14 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   }
 
   @override
-  Future<void> sendPasswordReset(String email) =>
-      _client.auth.resetPasswordForEmail(email);
+  Stream<void> get passwordRecoveryEvents => _client.auth.onAuthStateChange
+      .where((s) => s.event == AuthChangeEvent.passwordRecovery);
+
+  @override
+  Future<void> updatePassword(String newPassword) =>
+      _client.auth.updateUser(UserAttributes(password: newPassword));
+
+  @override
+  Future<void> sendPasswordReset(String email) => _client.auth
+      .resetPasswordForEmail(email, redirectTo: AppConfig.resetRedirectUrl);
 }

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/usecase/usecase.dart';
@@ -8,18 +10,25 @@ class AuthCubit extends Cubit<AuthState> {
   final Login _login;
   final Logout _logout;
   final GetCurrentUser _getCurrentUser;
+  final UpdatePassword _updatePassword;
+  StreamSubscription<void>? _recoverySub;
 
   AuthCubit({
     required Login login,
     required Logout logout,
     required GetCurrentUser getCurrentUser,
+    required UpdatePassword updatePassword,
+    required WatchPasswordRecovery watchPasswordRecovery,
   })  : _login = login,
         _logout = logout,
         _getCurrentUser = getCurrentUser,
-        super(const AuthInitial());
+        _updatePassword = updatePassword,
+        super(const AuthInitial()) {
+    _recoverySub = watchPasswordRecovery().listen((_) {
+      emit(const PasswordRecovery());
+    });
+  }
 
-  /// Called once at startup. A network error keeps the stored session
-  /// untouched and simply shows the login screen.
   Future<void> checkSession() async {
     final result = await _getCurrentUser(const NoParams());
     result.match(
@@ -44,5 +53,19 @@ class AuthCubit extends Cubit<AuthState> {
   Future<void> signOut() async {
     await _logout(const NoParams());
     emit(const Unauthenticated());
+  }
+
+  /// Returns an error message, or null on success.
+  Future<String?> completePasswordRecovery(String newPassword) async {
+    final result = await _updatePassword(newPassword);
+    final error = result.match((f) => f.message, (_) => null);
+    if (error == null) await checkSession();
+    return error;
+  }
+
+  @override
+  Future<void> close() {
+    _recoverySub?.cancel();
+    return super.close();
   }
 }

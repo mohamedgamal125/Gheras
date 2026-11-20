@@ -13,4 +13,7 @@ abstract class AuthRepository {
   /// Right(null) means there is no stored session.
   Future<Either<Failure, AppUser?>> getCurrentUser();
   Future<Either<Failure, Unit>> sendPasswordReset(String email);
+  /// Emits when the user opens a password-recovery email link.
+  Stream<void> get passwordRecoveryEvents;
+  Future<Either<Failure, Unit>> updatePassword(String newPassword);
 }

@@ -89,6 +89,7 @@ Deno.serve(async (req) => {
     .from("students")
     .insert({
       profile_id: created.user.id,
+      username,
       full_name: fullName,
       phone: body.phone ?? null,
       birth_date: body.birth_date ?? null,
