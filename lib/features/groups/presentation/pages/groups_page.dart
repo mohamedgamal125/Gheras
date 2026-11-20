@@ -6,7 +6,10 @@ import '../../../../core/di/injection.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../../../core/widgets/common.dart';
 import '../cubit/groups_cubit.dart';
-
+import '../../../../core/widgets/app_widgets.dart';
+import '../../../../core/utils/formatters.dart';
+import '../../../../core/widgets/app_widgets.dart';
+import '../../../../core/widgets/common.dart';
 class GroupsPage extends StatelessWidget {
   const GroupsPage({super.key});
 
@@ -57,13 +60,29 @@ class _GroupsView extends StatelessWidget {
               itemCount: groups.length,
               itemBuilder: (context, i) {
                 final g = groups[i];
+                final scheme = Theme.of(context).colorScheme;
                 return Card(
                   margin: const EdgeInsets.only(bottom: 8),
                   child: ListTile(
-                    leading: const CircleAvatar(
-                      child: Icon(Icons.groups_2_outlined),
+                    contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 16, vertical: 8),
+                    leading: Container(
+                      width: 44,
+                      height: 44,
+                      decoration: BoxDecoration(
+                        color: scheme.secondaryContainer,
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Icon(
+                        Icons.groups_2_outlined,
+                        color: scheme.onSecondaryContainer,
+                      ),
                     ),
-                    title: Text(g.name),
+                    title: Text(
+                      g.name,
+                      style:
+                      const TextStyle(fontWeight: FontWeight.w700),
+                    ),
                     subtitle: Text(
                       '${formatDays(g.days)} • ${formatMinutes(g.startMinutes)}\n'
                           '${g.activeCount} طالب',
@@ -71,14 +90,12 @@ class _GroupsView extends StatelessWidget {
                     isThreeLine: true,
                     trailing: g.isActive
                         ? const Icon(Icons.chevron_left)
-                        : Text(
-                      'موقوفة',
-                      style: TextStyle(
-                        color: Theme.of(context).colorScheme.error,
-                      ),
+                        : StatusChip(
+                      label: 'موقوفة',
+                      color: scheme.error,
                     ),
-                    onTap: () =>
-                        _openAndRefresh(context, '/sheikh/groups/${g.id}'),
+                    onTap: () => _openAndRefresh(
+                        context, '/sheikh/groups/${g.id}'),
                   ),
                 );
               },

@@ -26,6 +26,8 @@ class _RafiqAppState extends State<RafiqApp> {
         title: 'رفيق الحفظ',
         debugShowCheckedModeBanner: false,
         theme: AppTheme.light,
+        darkTheme: AppTheme.dark,
+        themeMode: ThemeMode.system,
         routerConfig: _router,
         locale: const Locale('ar', 'EG'),
         supportedLocales: const [Locale('ar', 'EG')],

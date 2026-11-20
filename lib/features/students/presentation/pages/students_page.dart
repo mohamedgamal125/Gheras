@@ -6,7 +6,8 @@ import '../../../../core/di/injection.dart';
 import '../../../../core/widgets/common.dart';
 import '../cubit/students_cubit.dart';
 import '../cubit/students_state.dart';
-
+import '../../../../core/theme/app_colors.dart';
+import '../../../../core/widgets/app_widgets.dart';
 class StudentsPage extends StatelessWidget {
   const StudentsPage({super.key});
 
@@ -97,8 +98,12 @@ class _LoadedView extends StatelessWidget {
             child: items.isEmpty
                 ? ListView(
               children: const [
-                SizedBox(height: 120),
-                Center(child: Text('لا يوجد طلاب')),
+                SizedBox(height: 80),
+                EmptyState(
+                  icon: Icons.people_outline,
+                  title: 'لا يوجد طلاب',
+                  subtitle: 'اضغط "إضافة طالب" لتبدأ',
+                ),
               ],
             )
                 : ListView.builder(
@@ -109,20 +114,18 @@ class _LoadedView extends StatelessWidget {
                 return Card(
                   margin: const EdgeInsets.only(bottom: 8),
                   child: ListTile(
-                    leading: CircleAvatar(
-                      child: Text(
-                        s.fullName.isEmpty ? '?' : s.fullName.substring(0, 1),
-                      ),
+                    leading: InitialAvatar(
+                        name: s.fullName, active: s.isActive),
+                    title: Text(
+                      s.fullName,
+                      style: const TextStyle(fontWeight: FontWeight.w700),
                     ),
-                    title: Text(s.fullName),
                     subtitle: Text(s.groupName ?? 'بدون مجموعة'),
                     trailing: s.isActive
                         ? const Icon(Icons.chevron_left)
-                        : Text(
-                      'موقوف',
-                      style: TextStyle(
-                        color: Theme.of(context).colorScheme.error,
-                      ),
+                        : StatusChip(
+                      label: 'موقوف',
+                      color: Theme.of(context).colorScheme.error,
                     ),
                     onTap: () => _openAndRefresh(
                         context, '/sheikh/students/${s.id}'),
