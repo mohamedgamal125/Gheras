@@ -62,7 +62,7 @@ class _LoginPageState extends State<LoginPage> {
                         const AppLogo(size: 92),
                         const SizedBox(height: 14),
                         Text(
-                          'رَفِيقُ الْحِفْظِ',
+                          'غِرَاسْ',
                           style: GoogleFonts.amiri(
                             fontSize: 36,
                             fontWeight: FontWeight.w700,
