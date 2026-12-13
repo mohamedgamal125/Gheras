@@ -146,7 +146,7 @@ class _SplashPageState extends State<SplashPage>
                         child: Transform.translate(
                           offset: Offset(0, 16 * (1 - _title.value)),
                           child: Text(
-                            'رَفِيقُ الْحِفْظِ',
+                            'غِرَاسْ',
                             style: GoogleFonts.amiri(
                               fontSize: 46,
                               fontWeight: FontWeight.w700,
