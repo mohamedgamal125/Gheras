@@ -1,8 +1,15 @@
 import 'dart:async';
-
+import '../../features/memorization/domain/entities/memorization_entities.dart';
+import '../../features/memorization/presentation/pages/history_page.dart';
+import '../../features/memorization/presentation/pages/pick_student_page.dart';
+import '../../features/memorization/presentation/pages/recitation_form_page.dart';
+import '../../features/memorization/presentation/pages/session_details_page.dart';
 import 'package:flutter/material.dart';
+import '../../features/auth/presentation/pages/splash_page.dart';
 import 'package:go_router/go_router.dart';
-
+import '../../features/student_home/presentation/pages/student_account_page.dart';
+import '../../features/student_home/presentation/pages/student_history_page.dart';
+import '../../features/student_home/presentation/pages/student_shell.dart';
 import '../../features/auth/domain/entities/app_user.dart';
 import '../../features/auth/presentation/cubit/auth_cubit.dart';
 import '../../features/auth/presentation/cubit/auth_state.dart';
@@ -66,11 +73,7 @@ GoRouter createRouter(AuthCubit auth) {
       return null;
     },
     routes: [
-      GoRoute(
-        path: '/splash',
-        builder: (_, __) =>
-        const Scaffold(body: Center(child: CircularProgressIndicator())),
-      ),
+      GoRoute(path: '/splash', builder: (_, __) => const SplashPage()),
       GoRoute(path: '/login', builder: (_, __) => const LoginPage()),
       GoRoute(
         path: '/forgot-password',
@@ -80,7 +83,40 @@ GoRouter createRouter(AuthCubit auth) {
         path: '/reset-password',
         builder: (_, __) => const ResetPasswordPage(),
       ),
-      GoRoute(path: '/student', builder: (_, __) => const StudentHomePage()),
+      // Session details sit outside the shell so they open from any tab.
+      GoRoute(
+        path: '/student/session',
+        builder: (_, state) {
+          final s = state.extra;
+          return s is RecitationSession
+              ? SessionDetailsPage(session: s)
+              : const StudentHistoryPage();
+        },
+      ),
+
+      StatefulShellRoute.indexedStack(
+        builder: (_, __, shell) => StudentShell(shell: shell),
+        branches: [
+          StatefulShellBranch(routes: [
+            GoRoute(
+              path: '/student',
+              builder: (_, __) => const StudentHomePage(),
+            ),
+          ]),
+          StatefulShellBranch(routes: [
+            GoRoute(
+              path: '/student/history',
+              builder: (_, __) => const StudentHistoryPage(),
+            ),
+          ]),
+          StatefulShellBranch(routes: [
+            GoRoute(
+              path: '/student/account',
+              builder: (_, __) => const StudentAccountPage(),
+            ),
+          ]),
+        ],
+      ),
 
       StatefulShellRoute.indexedStack(
         builder: (_, __, shell) => SheikhShell(shell: shell),
@@ -89,6 +125,50 @@ GoRouter createRouter(AuthCubit auth) {
             GoRoute(
               path: '/sheikh',
               builder: (_, __) => const SheikhHomePage(),
+              routes: [
+                GoRoute(
+                  path: 'recite',
+                  parentNavigatorKey: rootNavigatorKey,
+                  builder: (_, __) => const PickStudentPage(),
+                  routes: [
+                    GoRoute(
+                      path: ':studentId',
+                      parentNavigatorKey: rootNavigatorKey,
+                      builder: (_, state) {
+                        final s = state.extra;
+                        return s is Student
+                            ? RecitationFormPage(student: s)
+                            : StudentProfilePage(
+                            id: state.pathParameters['studentId']!);
+                      },
+                    ),
+                  ],
+                ),
+                GoRoute(
+                  path: 'history/:studentId',
+                  parentNavigatorKey: rootNavigatorKey,
+                  builder: (_, state) {
+                    final s = state.extra;
+                    return s is Student
+                        ? HistoryPage(student: s)
+                        : StudentProfilePage(
+                        id: state.pathParameters['studentId']!);
+                  },
+                  routes: [
+                    GoRoute(
+                      path: 'session',
+                      parentNavigatorKey: rootNavigatorKey,
+                      builder: (_, state) {
+                        final s = state.extra;
+                        return s is RecitationSession
+                            ? SessionDetailsPage(session: s)
+                            : StudentProfilePage(
+                            id: state.pathParameters['studentId']!);
+                      },
+                    ),
+                  ],
+                ),
+              ],
             ),
           ]),
           StatefulShellBranch(routes: [

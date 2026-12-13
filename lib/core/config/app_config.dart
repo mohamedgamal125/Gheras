@@ -1,6 +1,8 @@
 class AppConfig {
   AppConfig._();
 
+  /// Minimum time the splash stays on screen.
+  static const Duration splashHold = Duration(milliseconds: 5800);
   static const String resetRedirectUrl = 'rafiq://reset-callback/';
   static const String supabaseUrl = String.fromEnvironment('SUPABASE_URL');
   static const String supabaseAnonKey =

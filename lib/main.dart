@@ -18,7 +18,10 @@ Future<void> main() async {
   await configureDependencies();
 
   final authCubit = sl<AuthCubit>();
-  await authCubit.checkSession();
-
   runApp(RafiqApp(authCubit: authCubit));
+
+  // The router shows the splash until this finishes.
+  await authCubit.checkSession(
+    holdUntil: Future.delayed(AppConfig.splashHold),
+  );
 }

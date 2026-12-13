@@ -89,11 +89,11 @@ class SheikhHomePage extends StatelessWidget {
                     label: 'المجموعات',
                     onTap: () => context.go('/sheikh/groups'),
                   ),
-                  const QuickActionTile(
+                  QuickActionTile(
                     icon: Icons.menu_book_outlined,
                     label: 'التسميع',
-                    soon: true,
                     gold: true,
+                    onTap: () => context.push('/sheikh/recite'),
                   ),
                   const QuickActionTile(
                     icon: Icons.event_available_outlined,

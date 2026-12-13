@@ -62,7 +62,7 @@ class _LoginPageState extends State<LoginPage> {
                         const AppLogo(size: 92),
                         const SizedBox(height: 14),
                         Text(
-                          'رفيق الحفظ',
+                          'رَفِيقُ الْحِفْظِ',
                           style: GoogleFonts.amiri(
                             fontSize: 36,
                             fontWeight: FontWeight.w700,
@@ -71,7 +71,7 @@ class _LoginPageState extends State<LoginPage> {
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          'خيركم من تعلم القرآن وعلمه',
+                          'خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ.',
                           style: GoogleFonts.cairo(
                             fontSize: 14,
                             color: AppColors.gold100,

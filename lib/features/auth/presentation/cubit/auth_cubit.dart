@@ -29,8 +29,14 @@ class AuthCubit extends Cubit<AuthState> {
     });
   }
 
-  Future<void> checkSession() async {
+  /// [holdUntil] keeps the splash visible for a minimum time.
+  Future<void> checkSession({Future<void>? holdUntil}) async {
     final result = await _getCurrentUser(const NoParams());
+    if (holdUntil != null) await holdUntil;
+
+    // A password-recovery link may have arrived meanwhile; don't override it.
+    if (state is PasswordRecovery) return;
+
     result.match(
           (_) => emit(const Unauthenticated()),
           (user) => emit(
@@ -67,5 +73,10 @@ class AuthCubit extends Cubit<AuthState> {
   Future<void> close() {
     _recoverySub?.cancel();
     return super.close();
+  }
+
+  Future<String?> changePassword(String newPassword) async {
+    final result = await _updatePassword(newPassword);
+    return result.match((f) => f.message, (_) => null);
   }
 }

@@ -7,15 +7,19 @@ import '../../../../core/utils/formatters.dart';
 import '../../../../core/widgets/common.dart';
 import '../../domain/entities/student.dart';
 import '../cubit/student_profile_cubit.dart';
-
+import '../../../memorization/presentation/cubit/assignments_cubit.dart';
+import '../../../memorization/presentation/widgets/assignments_card.dart';
 class StudentProfilePage extends StatelessWidget {
   final String id;
   const StudentProfilePage({super.key, required this.id});
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (_) => sl<StudentProfileCubit>()..load(id),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (_) => sl<StudentProfileCubit>()..load(id)),
+        BlocProvider(create: (_) => sl<AssignmentsCubit>()..load(id)),
+      ],
       child: _ProfileView(id: id),
     );
   }
@@ -54,7 +58,12 @@ class _Body extends StatelessWidget {
       context.read<StudentProfileCubit>().load(s.id, silent: true);
     }
   }
-
+  Future<void> _recite(BuildContext context, Student s) async {
+    await context.push('/sheikh/recite/${s.id}', extra: s);
+    if (context.mounted) {
+      context.read<AssignmentsCubit>().load(s.id, silent: true);
+    }
+  }
   Future<void> _toggle(BuildContext context, Student s) async {
     final ok = await confirmDialog(
       context,
@@ -136,6 +145,7 @@ class _Body extends StatelessWidget {
                 ),
               ),
             ),
+            AssignmentsCard(studentId: s.id),
             Card(
               child: Padding(
                 padding: const EdgeInsets.all(16),
@@ -156,7 +166,23 @@ class _Body extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 8),
-            FilledButton.icon(
+            if (s.isActive) ...[
+              FilledButton.icon(
+                onPressed: state.busy ? null : () => _recite(context, s),
+                icon: const Icon(Icons.menu_book_outlined),
+                label: const Text('تسجيل تسميع'),
+              ),
+              const SizedBox(height: 8),
+            ],
+            OutlinedButton.icon(
+              onPressed: state.busy
+                  ? null
+                  : () => context.push('/sheikh/history/${s.id}', extra: s),
+              icon: const Icon(Icons.history),
+              label: const Text('سجل التسميع'),
+            ),
+            const SizedBox(height: 8),
+            OutlinedButton.icon(
               onPressed: state.busy ? null : () => _edit(context, s),
               icon: const Icon(Icons.edit_outlined),
               label: const Text('تعديل البيانات'),

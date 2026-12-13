@@ -1,0 +1,53 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../../core/widgets/app_widgets.dart';
+import '../../../../core/widgets/common.dart';
+import '../../../memorization/presentation/widgets/memo_widgets.dart';
+import '../cubit/student_home_cubit.dart';
+
+class StudentHistoryPage extends StatelessWidget {
+  const StudentHistoryPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('سجل التسميع')),
+      body: BlocBuilder<StudentHomeCubit, StudentHomeState>(
+        builder: (context, state) => switch (state) {
+          StudentHomeLoading() =>
+          const Center(child: CircularProgressIndicator()),
+          StudentHomeError(:final message) => ErrorView(
+            message: message,
+            onRetry: () => context.read<StudentHomeCubit>().load(),
+          ),
+          StudentHomeLoaded(:final sessions) => RefreshIndicator(
+            onRefresh: () =>
+                context.read<StudentHomeCubit>().load(silent: true),
+            child: sessions.isEmpty
+                ? ListView(
+              children: const [
+                SizedBox(height: 80),
+                EmptyState(
+                  icon: Icons.menu_book_outlined,
+                  title: 'لا توجد جلسات تسميع بعد',
+                ),
+              ],
+            )
+                : ListView.builder(
+              physics: const AlwaysScrollableScrollPhysics(),
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
+              itemCount: sessions.length,
+              itemBuilder: (context, i) => SessionCard(
+                session: sessions[i],
+                onTap: () =>
+                    context.push('/student/session', extra: sessions[i]),
+              ),
+            ),
+          ),
+        },
+      ),
+    );
+  }
+}
