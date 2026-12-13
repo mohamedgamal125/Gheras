@@ -138,7 +138,7 @@ lib/
 
 </p>
     <td align="center"><img src="screenshots/02-login.png" width="230"/><br/>Login</td>
-    <td align="center"><img src="screenshots/03-forgot-password.png" width="230"/><br/>Password recovery</td>
+    <td align="center"><img src="screenshots/03-forgetPassword.png" width="230"/><br/>Password recovery</td>
   </tr>
 </table>
 
@@ -268,18 +268,3 @@ flutter run \
 | 8 | Notifications (FCM) | ⏳ Planned |
 | 9 | Statistics dashboard and reports (PDF / Excel) | ⏳ Planned |
 | 10 | Advanced features (parents/guardians, multiple teachers, certificates) | ⏳ Planned |
-
----
-
-## 10. Required Screenshots
-
-Place the images in the `screenshots/` folder alongside this file, using the following filenames:
-
-| File | Screen |
-|---|---|
-| `07-student-profile.png` | Student profile |
-
-| `17-student-home.png` | Student dashboard |
-| `18-student-history.png` | Student history |
-| `19-student-account.png` | Student account |
-
