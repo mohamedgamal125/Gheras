@@ -95,10 +95,10 @@ class SheikhHomePage extends StatelessWidget {
                     gold: true,
                     onTap: () => context.push('/sheikh/recite'),
                   ),
-                  const QuickActionTile(
+                  QuickActionTile(
                     icon: Icons.event_available_outlined,
                     label: 'الحضور',
-                    soon: true,
+                    onTap: () => context.push('/sheikh/attendance'),
                   ),
                   const QuickActionTile(
                     icon: Icons.payments_outlined,

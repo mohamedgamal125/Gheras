@@ -27,7 +27,10 @@ import '../../features/students/domain/entities/student.dart';
 import '../../features/students/presentation/pages/student_form_page.dart';
 import '../../features/students/presentation/pages/student_profile_page.dart';
 import '../../features/students/presentation/pages/students_page.dart';
-
+import '../../features/attendance/presentation/pages/absentees_page.dart';
+import '../../features/attendance/presentation/pages/attendance_groups_page.dart';
+import '../../features/attendance/presentation/pages/attendance_sheet_page.dart';
+import '../../features/attendance/presentation/pages/attendance_student_page.dart';
 final GlobalKey<NavigatorState> rootNavigatorKey = GlobalKey<NavigatorState>();
 
 class GoRouterRefreshStream extends ChangeNotifier {
@@ -164,6 +167,39 @@ GoRouter createRouter(AuthCubit auth) {
                             ? SessionDetailsPage(session: s)
                             : StudentProfilePage(
                             id: state.pathParameters['studentId']!);
+                      },
+                    ),
+                  ],
+                ),
+                GoRoute(
+                  path: 'attendance',
+                  parentNavigatorKey: rootNavigatorKey,
+                  builder: (_, __) => const AttendanceGroupsPage(),
+                  routes: [
+                    GoRoute(
+                      path: 'report',
+                      parentNavigatorKey: rootNavigatorKey,
+                      builder: (_, __) => const AbsenteesPage(),
+                    ),
+                    GoRoute(
+                      path: 'student/:studentId',
+                      parentNavigatorKey: rootNavigatorKey,
+                      builder: (_, state) {
+                        final name = state.extra;
+                        return AttendanceStudentPage(
+                          studentId: state.pathParameters['studentId']!,
+                          name: name is String ? name : null,
+                        );
+                      },
+                    ),
+                    GoRoute(
+                      path: ':groupId',
+                      parentNavigatorKey: rootNavigatorKey,
+                      builder: (_, state) {
+                        final g = state.extra;
+                        return g is Group
+                            ? AttendanceSheetPage(group: g)
+                            : const AttendanceGroupsPage();
                       },
                     ),
                   ],
