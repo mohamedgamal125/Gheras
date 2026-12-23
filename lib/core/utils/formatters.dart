@@ -39,4 +39,13 @@ String normalizeDigits(String input) {
     sb.write(i >= 0 ? i.toString() : c);
   }
   return sb.toString().replaceAll('٫', '.');
+
+
+
 }
+const List<String> monthNames = [
+  'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
+  'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر',
+];
+
+String monthLabel(DateTime d) => '${monthNames[d.month - 1]} ${d.year}';

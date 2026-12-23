@@ -183,6 +183,18 @@ class _Body extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             OutlinedButton.icon(
+              onPressed: state.busy
+                  ? null
+                  : () => context.push(
+                '/sheikh/attendance/student/${s.id}',
+                extra: s.fullName,
+              ),
+              icon: const Icon(Icons.event_available_outlined),
+              label: const Text('سجل الحضور'),
+            ),
+
+            const SizedBox(height: 8),
+            OutlinedButton.icon(
               onPressed: state.busy ? null : () => _edit(context, s),
               icon: const Icon(Icons.edit_outlined),
               label: const Text('تعديل البيانات'),
